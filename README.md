@@ -89,6 +89,37 @@ The starter photograph is from Wikimedia Commons and is credited in `CREDITS.md`
 4. Remove or rewrite the demo note in the footer and the credits dialog in `index.html` / `assets/js/i18n.js`.
 5. Delete the Wikimedia entry from `CREDITS.md`.
 
+## Instagram feed
+
+The **Instagram** item in the masthead opens a feed dialog. With no configuration it shows a local demo preview built from the photographs in `photos.js` (clearly marked “Preview”), so the layout works out of the box.
+
+A static site cannot call Instagram's API directly: the API requires an access token and does not allow browser (CORS) requests. To show your real posts, point the site at a JSON feed service such as [Behold.so](https://behold.so), a serverless function, or your own small proxy.
+
+### Using Behold.so (no server needed)
+
+1. Create a free account at <https://app.behold.so/register>.
+2. Add a source and authorize your Instagram account.
+3. Create a feed, choose **JSON** as the output, and copy its URL — it looks like `https://feeds.behold.so/zFgp2Jbbk23Ovf1ZUOhq`.
+4. Paste that URL into the meta tag in `index.html`:
+
+```html
+<meta name="instagram-feed" content="https://feeds.behold.so/YOUR_FEED_URL">
+```
+
+Behold's free plan includes 1 feed, 6 posts, 1,200 views/month and refreshes **once a day**. Starter ($10/month) refreshes hourly, and Pro ($30/month) every 5 minutes. The feed URL is public by design and safe to use in client-side code; never put an Instagram password or access token in the site.
+
+### Other endpoints
+
+You can use any service or serverless function that returns JSON, or set the URL before `app.js` loads:
+
+```html
+<script>window.INSTAGRAM_FEED_URL = "https://feeds.behold.so/YOUR_FEED_URL";</script>
+```
+
+The feed can return either a plain array or an object with a `posts`, `data`, `items` or `media` array. Each item should have an image (`media_url` / `mediaUrl` / `thumbnail_url`), a `permalink`, and optionally `caption`, `media_type`, `timestamp`, `like_count` and `comments_count`; both snake_case (Instagram Graph API) and camelCase (Behold) are understood. The **Refresh** button reloads the endpoint.
+
+Because third-party services cache Instagram data, “real time” means the service's refresh interval (often anywhere from a few minutes to an hour), not instant delivery. Edit the handle and profile URL in the `INSTAGRAM` constant near the top of `assets/js/app.js`.
+
 ## Languages
 
 English is the default. The EN / ES switch in the masthead changes every interface string and every photo record, updates `<html lang>`, and remembers the choice. A shareable link can carry the language, filters and search:

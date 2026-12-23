@@ -253,6 +253,33 @@ window.PHOTOS = [
           en: "A Gray Hawk perched upright on a bare branch, scanning the canopy.",
           es: "Un Gavilán Gris posado erguido en una rama desnuda, oteando el dosel."
         }
+      },
+      {
+        src: "assets/photos/Gavilan gris - buteo plagiatus/DSCF9678.webp",
+        width: 1200,
+        height: 1800,
+        alt: {
+          en: "A Gray Hawk perched high on a dead branch against a clear blue sky, viewed from below.",
+          es: "Un Gavilán Gris posado en lo alto de una rama seca contra un cielo azul despejado, visto desde abajo."
+        }
+      },
+      {
+        src: "assets/photos/Gavilan gris - buteo plagiatus/DSCF9688.webp",
+        width: 1200,
+        height: 1800,
+        alt: {
+          en: "A Gray Hawk perched on a bare branch against a brilliant blue sky, turning its head to look over its shoulder.",
+          es: "Un Gavilán Gris posado en una rama desnuda contra un cielo azul brillante, girando la cabeza para mirar sobre su hombro."
+        }
+      },
+      {
+        src: "assets/photos/Gavilan gris - buteo plagiatus/DSCF9691.webp",
+        width: 1200,
+        height: 1800,
+        alt: {
+          en: "A Gray Hawk perched atop a dead branch, its barred breast and yellow legs visible against the open sky.",
+          es: "Un Gavilán Gris posado en la punta de una rama seca, su pecho barrado y patas amarillas visibles contra el cielo abierto."
+        }
       }
     ],
     category: "birds",
@@ -650,9 +677,26 @@ window.PHOTOS = [
     id: "Tangara-Veranera",
     plate: "017",
     featured: false,
-    src: "assets/photos/summer tanager - Piranga rubra/DSCF8827.webp",
-    width: 1200,
-    height: 1800,
+    images: [
+      {
+        src: "assets/photos/summer tanager - Piranga rubra/DSCF8827.webp",
+        width: 1200,
+        height: 1800,
+        alt: {
+          en: "A male Summer Tanager, bright red, perched on a branch in deep shade.",
+          es: "Un macho de Tangara Veranera, de color rojo brillante, posado en una rama en sombra profunda."
+        }
+      },
+      {
+        src: "assets/photos/summer tanager - Piranga rubra/Piranga rubra.webp",
+        width: 1200,
+        height: 1800,
+        alt: {
+          en: "A male Summer Tanager glowing scarlet against a soft green background, perched on a mossy branch.",
+          es: "Un macho de Tangara Veranera resplandeciendo escarlata contra un fondo verde suave, posado en una rama con musgo."
+        }
+      }
+    ],
     category: "birds",
     name: { en: "Summer Tanager", es: "Tangara Veranera" },
     sci: "Piranga rubra",
@@ -661,13 +705,9 @@ window.PHOTOS = [
     date: "2026-11-15",
     gear: { camera: "FujiFilm X-T30-III", lens: "Tamron 150mm-500mm (APS-C x1.5 225mm-750mm) ƒ/5-6.7" },
     exif: { shutter: "1/15 s", aperture: "ƒ/6.7", iso: "1000", focal: "750 mm" },
-    alt: {
-      en: "A male Summer Tanager, bright red, perched on a branch in deep shade.",
-      es: "Un macho de Tangara Veranera, de color rojo brillante, posado en una rama en sombra profunda."
-    },
     note: {
-      en: "A male Summer Tanager on its wintering grounds in Costa Rica, glowing red against the dark understory.",
-      es: "Un macho de Tangara Veranera en su zona de invernada en Costa Rica, resplandeciendo rojo contra el sotobosque oscuro."
+      en: "A male Summer Tanager on its wintering grounds in Costa Rica, glowing red against the dark understory and soft green foliage.",
+      es: "Un macho de Tangara Veranera en su zona de invernada en Costa Rica, resplandeciendo rojo contra el sotobosque oscuro y el follaje verde suave."
     },
     tags: ["bird", "ave", "tanager", "Tangara", "Tropical moist forest", "Bosque húmedo tropical", "Orotina"],
     credit: {
@@ -1129,6 +1169,335 @@ window.PHOTOS = [
       author: "Sebastián Mesén Arias",
       license: "CC BY-NC 4.0",
       url: "https://ebird.org/species/blbgra1"
+    }
+  },
+  {
+    id: "Amazilia-Colirrufa",
+    plate: "028",
+    featured: false,
+    images: [
+      {
+        src: "assets/photos/Amazilia tzacatl/DSCF9559.webp",
+        width: 1200,
+        height: 1800,
+        alt: {
+          en: "A Rufous-tailed Hummingbird perched on a slender branch amid sunlit green leaves, showing its rufous tail.",
+          es: "Una Amazilia Colirrufa posada en una rama delgada entre hojas verdes iluminadas por el sol, mostrando su cola rufa."
+        }
+      },
+      {
+        src: "assets/photos/Amazilia tzacatl/DSCF9561.webp",
+        width: 1200,
+        height: 1800,
+        alt: {
+          en: "A Rufous-tailed Hummingbird perched on the same thin branch, its head raised as it scans the foliage.",
+          es: "Una Amazilia Colirrufa posada en la misma rama delgada, con la cabeza levantada mientras observa el follaje."
+        }
+      },
+      {
+        src: "assets/photos/Amazilia tzacatl/DSCF9568.webp",
+        width: 1200,
+        height: 1800,
+        alt: {
+          en: "A Rufous-tailed Hummingbird resting on a twig with its rufous tail spread, framed by bright green leaves.",
+          es: "Una Amazilia Colirrufa descansando en una ramita con la cola rufa abierta, enmarcada por hojas verdes brillantes."
+        }
+      }
+    ],
+    category: "birds",
+    name: { en: "Rufous-tailed Hummingbird", es: "Amazilia Colirrufa" },
+    sci: "Amazilia tzacatl",
+    family: { sci: "Trochilidae", en: "Hummingbirds", es: "Colibríes" },
+    location: { en: "Orotina, Alajuela, Costa Rica", es: "Orotina, Alajuela, Costa Rica" },
+    date: "2026-11-28",
+    gear: { camera: "FujiFilm X-T30-III", lens: "Tamron 150mm-500mm (APS-C x1.5 225mm-750mm) ƒ/5-6.7" },
+    exif: { shutter: "1/125 s", aperture: "ƒ/6.7", iso: "1600", focal: "750 mm" },
+    note: {
+      en: "A Rufous-tailed Hummingbird making short pauses on a thin branch in the bright understory, its rufous tail catching the light.",
+      es: "Una Amazilia Colirrufa haciendo breves pausas en una rama delgada del sotobosque luminoso, su cola rufa captando la luz."
+    },
+    tags: ["bird", "ave", "hummingbird", "colibrí", "Amazilia", "Rufous-tailed Hummingbird", "Amazilia Colirrufa", "Tropical moist forest", "Bosque húmedo tropical", "Orotina"],
+    credit: {
+      author: "Sebastián Mesén Arias",
+      license: "CC BY-NC 4.0",
+      url: "https://ebird.org/species/ruthum1"
+    }
+  },
+  {
+    id: "Carpintero-Pico-Plateado",
+    plate: "029",
+    featured: false,
+    images: [
+      {
+        src: "assets/photos/Carpintero - campephilus guatemalensis/DSCF9447.webp",
+        width: 1200,
+        height: 1800,
+        alt: {
+          en: "A Pale-billed Woodpecker clinging to a dead tree trunk beside a nest cavity, its red crest raised and white neck stripes visible.",
+          es: "Un Carpintero Pico Plateado aferrado a un tronco muerto junto a una cavidad de nido, con su cresta roja erguida y las franjas blancas del cuello visibles."
+        }
+      },
+      {
+        src: "assets/photos/Carpintero - campephilus guatemalensis/DSCF9452.webp",
+        width: 1200,
+        height: 1800,
+        alt: {
+          en: "A Pale-billed Woodpecker gripping the dead trunk next to a round nesting hole, its pale bill pointed forward.",
+          es: "Un Carpintero Pico Plateado sujetándose al tronco muerto junto a un agujero de nido redondo, con su pico claro apuntando hacia adelante."
+        }
+      },
+      {
+        src: "assets/photos/Carpintero - campephilus guatemalensis/DSCF9453.webp",
+        width: 1200,
+        height: 1800,
+        alt: {
+          en: "A Pale-billed Woodpecker calling beside the nest hole, its red crest lifted and barred flanks showing.",
+          es: "Un Carpintero Pico Plateado llamando junto al agujero del nido, con la cresta roja levantada y los flancos barrados visibles."
+        }
+      }
+    ],
+    category: "birds",
+    name: { en: "Pale-billed Woodpecker", es: "Carpintero Pico Plateado" },
+    sci: "Campephilus guatemalensis",
+    family: { sci: "Picidae", en: "Woodpeckers", es: "Pícidos" },
+    location: { en: "Carara National Park, Costa Rica", es: "Parque nacional Carara, Costa Rica" },
+    date: "2026-11-27",
+    gear: { camera: "FujiFilm X-T30-III", lens: "Tamron 150mm-500mm (APS-C x1.5 225mm-750mm) ƒ/5-6.7" },
+    exif: { shutter: "1/250 s", aperture: "ƒ/6.7", iso: "2000", focal: "750 mm" },
+    note: {
+      en: "A Pale-billed Woodpecker working around a nest cavity in a dead trunk, gripping the bark and calling to its mate.",
+      es: "Un Carpintero Pico Plateado trabajando alrededor de una cavidad de nido en un tronco muerto, sujetándose a la corteza y llamando a su pareja."
+    },
+    tags: ["bird", "ave", "woodpecker", "carpintero", "Pale-billed Woodpecker", "Carpintero Pico Plateado", "Campephilus guatemalensis", "Tropical moist forest", "Bosque húmedo tropical", "Orotina"],
+    credit: {
+      author: "Sebastián Mesén Arias",
+      license: "CC BY-NC 4.0",
+      url: "https://ebird.org/species/pabwoo1"
+    }
+  },
+  {
+    id: "Garceta-Nivea",
+    plate: "030",
+    featured: false,
+    src: "assets/photos/Egretta thula.webp",
+    width: 1200,
+    height: 1800,
+    category: "birds",
+    name: { en: "Snowy Egret", es: "Garceta Nívea" },
+    sci: "Egretta thula",
+    family: { sci: "Ardeidae", en: "Herons and egrets", es: "Garzas y garcetas" },
+    location: { en: "Cahuita, Limon, Costa Rica", es: "Cahuita, Limon, Costa Rica" },
+    date: "2026-11-21",
+    gear: { camera: "FujiFilm X-T30-III", lens: "Tamron 150mm-500mm (APS-C x1.5 225mm-750mm) ƒ/5-6.7" },
+    exif: { shutter: "1/30 s", aperture: "ƒ/6.3", iso: "320", focal: "334 mm" },
+    alt: {
+      en: "A Snowy Egret wading in dark shallow water, its black bill and yellow lores reflected on the surface as it hunts for prey.",
+      es: "Una Garceta Nívea caminando en agua oscura poco profunda, su pico negro y lorillas amarillas reflejados en la superficie mientras busca presas."
+    },
+    note: {
+      en: "A Snowy Egret stalking the shallows in early morning light, its reflection doubling its bright white silhouette.",
+      es: "Una Garceta Nívea acechando en aguas someras bajo la luz de la mañana, su reflejo duplicando su brillante silueta blanca."
+    },
+    tags: ["bird", "ave", "egret", "garza", "Snowy Egret", "Garceta Nívea", "Ardeidae", "water", "agua", "Orotina"],
+    credit: {
+      author: "Sebastián Mesén Arias",
+      license: "CC BY-NC 4.0",
+      url: "https://ebird.org/species/snoegr"
+    }
+  },
+  {
+    id: "Buco-Barbon",
+    plate: "031",
+    featured: false,
+    src: "assets/photos/Malacoptila panamensis.webp",
+    width: 1200,
+    height: 1800,
+    category: "birds",
+    name: { en: "White-whiskered Puffbird", es: "Buco Barbón" },
+    sci: "Malacoptila panamensis",
+    family: { sci: "Bucconidae", en: "Puffbirds", es: "Bucos" },
+    location: { en: "Carara National Park, Costa Rica", es: "Parque nacional Carara, Costa Rica" },
+    date: "2026-11-28",
+    gear: { camera: "FujiFilm X-T30-III", lens: "Tamron 150mm-500mm (APS-C x1.5 225mm-750mm) ƒ/5-6.7" },
+    exif: { shutter: "1/15 s", aperture: "ƒ/6.7", iso: "1600", focal: "750 mm" },
+    alt: {
+      en: "A White-whiskered Puffbird perched quietly on a branch, showing its streaked breast, stout dark bill and white whiskers.",
+      es: "Un Buco Barbón posado tranquilamente en una rama, mostrando su pecho estriado, pico oscuro y robusto y sus bigotes blancos."
+    },
+    note: {
+      en: "A White-whiskered Puffbird sitting motionless in the forest understory, waiting for insects to pass.",
+      es: "Un Buco Barbón permaneciendo inmóvil en el sotobosque, esperando el paso de insectos."
+    },
+    tags: ["bird", "ave", "puffbird", "buco", "White-whiskered Puffbird", "Buco Barbón", "Malacoptila panamensis", "Tropical moist forest", "Bosque húmedo tropical", "Orotina"],
+    credit: {
+      author: "Sebastián Mesén Arias",
+      license: "CC BY-NC 4.0",
+      url: "https://ebird.org/species/whwpuf1"
+    }
+  },
+  {
+    id: "Martinete-Coronado",
+    plate: "032",
+    featured: false,
+    images: [
+      {
+        src: "assets/photos/Nictanassa violacea/Nictanassa violacea.webp",
+        width: 1200,
+        height: 1800,
+        alt: {
+          en: "A Yellow-crowned Night Heron perched on a thick branch in a leafy green canopy, its grey barred wings and yellow crown lit by sunlight.",
+          es: "Un Martinete Coronado posado en una rama gruesa entre el follaje verde, sus alas grises barradas y su corona amarilla iluminadas por el sol."
+        }
+      },
+      {
+        src: "assets/photos/Nictanassa violacea/Nictanassa violacea-2.webp",
+        width: 1200,
+        height: 1800,
+        alt: {
+          en: "A Yellow-crowned Night Heron looking back over its shoulder among tree branches, showing the black-and-white head pattern and pale yellow crown.",
+          es: "Un Martinete Coronado mirando hacia atrás sobre su hombro entre las ramas, mostrando el patrón de cabeza blanco y negro y su corona amarilla pálida."
+        }
+      }
+    ],
+    category: "birds",
+    name: { en: "Yellow-crowned Night Heron", es: "Martinete Coronado" },
+    sci: "Nyctanassa violacea",
+    family: { sci: "Ardeidae", en: "Herons and egrets", es: "Garzas y garcetas" },
+    location: { en: "Cahuita, Limon, Costa Rica", es: "Cahuita, Limon, Costa Rica" },
+    date: "2026-11-21",
+    gear: { camera: "FujiFilm X-T30-III", lens: "Tamron 150mm-500mm (APS-C x1.5 225mm-750mm) ƒ/5-6.7" },
+    exif: { shutter: "1/250 s", aperture: "ƒ/6.3", iso: "800", focal: "310 mm" },
+    note: {
+      en: "A Yellow-crowned Night Heron resting in the branches during the morning, its yellow crown and striped head standing out against the foliage.",
+      es: "Un Martinete Coronado descansando entre las ramas por la mañana, su corona amarilla y cabeza rayada destacando contra el follaje."
+    },
+    tags: ["bird", "ave", "heron", "garza", "martinete", "Yellow-crowned Night Heron", "Martinete Coronado", "Nyctanassa violacea", "Tropical moist forest", "Bosque húmedo tropical", "Orotina"],
+    credit: {
+      author: "Sebastián Mesén Arias",
+      license: "CC BY-NC 4.0",
+      url: "https://ebird.org/species/ycnher"
+    }
+  },
+  {
+    id: "Perezoso-Tres-Dedos",
+    plate: "033",
+    featured: false,
+    images: [
+      {
+        src: "assets/photos/Perezoso - bradypus variegatus/DSCF9234.webp",
+        width: 1200,
+        height: 1800,
+        alt: {
+          en: "A Brown-throated Three-toed Sloth curled asleep in the fork of a leafy tree, its tan fur blending with the branches.",
+          es: "Un Perezoso de Tres Dedos de Garganta Marrón dormido en la horqueta de un árbol frondoso, su pelaje beige se confunde con las ramas."
+        }
+      },
+      {
+        src: "assets/photos/Perezoso - bradypus variegatus/DSCF9243.webp",
+        width: 1200,
+        height: 1800,
+        alt: {
+          en: "A Brown-throated Three-toed Sloth sitting in a tree fork, grooming its fur with its long claws among bright green leaves.",
+          es: "Un Perezoso de Tres Dedos de Garganta Marrón sentado en la horqueta de un árbol, acicalando su pelaje con sus largas garras entre hojas verdes brillantes."
+        }
+      },
+      {
+        src: "assets/photos/Perezoso - bradypus variegatus/DSCF9244.webp",
+        width: 1200,
+        height: 1800,
+        alt: {
+          en: "A Brown-throated Three-toed Sloth hunched in the branches, its face turned toward the camera as it rests.",
+          es: "Un Perezoso de Tres Dedos de Garganta Marrón encorvado entre las ramas, con la cara vuelta hacia la cámara mientras descansa."
+        }
+      },
+      {
+        src: "assets/photos/Perezoso - bradypus variegatus/DSCF9264.webp",
+        width: 1200,
+        height: 1800,
+        alt: {
+          en: "A Brown-throated Three-toed Sloth hanging from a sunlit branch against a deep blue sky, its shaggy fur glowing golden.",
+          es: "Un Perezoso de Tres Dedos de Garganta Marrón colgando de una rama iluminada por el sol contra un cielo azul profundo, su pelaje desgreñado brillando dorado."
+        }
+      },
+      {
+        src: "assets/photos/Perezoso - bradypus variegatus/DSCF9289.webp",
+        width: 1800,
+        height: 1200,
+        alt: {
+          en: "A Brown-throated Three-toed Sloth nestled among sunlit leaves in the canopy, partially hidden by branches.",
+          es: "Un Perezoso de Tres Dedos de Garganta Marrón acurrucado entre hojas iluminadas por el sol en el dosel, parcialmente oculto por las ramas."
+        }
+      }
+    ],
+    category: "mammals",
+    name: { en: "Brown-throated Three-toed Sloth", es: "Perezoso de Tres Dedos" },
+    sci: "Bradypus variegatus",
+    family: { sci: "Bradypodidae", en: "Three-toed sloths", es: "Perezosos de tres dedos" },
+    location: { en: "Cahuita, Limon, Costa Rica", es: "Cahuita, Limon, Costa Rica" },
+    date: "2026-11-21",
+    gear: { camera: "FujiFilm X-T30-III", lens: "Tamron 150mm-500mm (APS-C x1.5 225mm-750mm) ƒ/5-6.7" },
+    exif: { shutter: "1/125 s", aperture: "ƒ/5.6", iso: "500", focal: "267 mm" },
+    note: {
+      en: "A Brown-throated Three-toed Sloth moving slowly through the canopy, pausing to rest and groom among the branches.",
+      es: "Un Perezoso de Tres Dedos de Garganta Marrón moviéndose lentamente por el dosel, deteniéndose a descansar y acicalarse entre las ramas."
+    },
+    tags: ["mammal", "mamífero", "sloth", "perezoso", "Brown-throated Three-toed Sloth", "Perezoso de Tres Dedos", "Bradypus variegatus", "Tropical moist forest", "Bosque húmedo tropical", "Orotina"],
+    credit: {
+      author: "Sebastián Mesén Arias",
+      license: "CC BY-NC 4.0",
+      url: "https://en.wikipedia.org/wiki/Brown-throated_three-toed_sloth"
+    }
+  },
+  {
+    id: "Geminidas",
+    plate: "034",
+    featured: false,
+    images: [
+      {
+        src: "assets/photos/Geminids/DSCF0329.webp",
+        width: 1800,
+        height: 1200,
+        alt: {
+          en: "A meteor streaking diagonally across a star-filled night sky during the Geminid meteor shower, with faint pink nebulae near the center.",
+          es: "Un meteoro cruzando en diagonal un cielo nocturno lleno de estrellas durante la lluvia de meteoros Gemínidas, con tenues nebulosas rosadas cerca del centro."
+        }
+      },
+      {
+        src: "assets/photos/Geminids/DSCF0356.webp",
+        width: 1800,
+        height: 1200,
+        alt: {
+          en: "A bright meteor trail cutting through a dense field of stars during the Geminids, a cluster of pink stars glowing near the middle.",
+          es: "Una brillante estela de meteoro atravesando un denso campo de estrellas durante las Gemínidas, con un cúmulo de estrellas rosadas brillando cerca del centro."
+        }
+      },
+      {
+        src: "assets/photos/Geminids/Lluvia-estrellas.webp",
+        width: 1800,
+        height: 1200,
+        alt: {
+          en: "A long meteor streak glowing on the left side of a dark, starry sky during the Geminid shower.",
+          es: "Una larga estela de meteoro brillando en el lado izquierdo de un cielo oscuro y estrellado durante las Gemínidas."
+        }
+      }
+    ],
+    category: "landscapes",
+    name: { en: "Geminid Meteor Shower", es: "Lluvia de Meteoros Gemínidas" },
+    sci: "",
+    family: { sci: "—", en: "Night sky", es: "Cielo nocturno" },
+    location: { en: "Orotina, Alajuela, Costa Rica", es: "Orotina, Alajuela, Costa Rica" },
+    date: "2026-12-13",
+    gear: { camera: "FujiFilm X-T30-III", lens: "Tamron 17-70mm F/2.8 DiIII-A VC RXD (APS-C x1.5 25.5mm-105mm)" },
+    exif: { shutter: "25 s", aperture: "ƒ/2.8", iso: "2500", focal: "17 mm" },
+    note: {
+      en: "Three frames from the peak night of the Geminid meteor shower, each capturing a meteor streak amid thousands of stars.",
+      es: "Tres tomas de la noche pico de la lluvia de meteoros Gemínidas, cada una capturando la estela de un meteoro entre miles de estrellas."
+    },
+    tags: ["night", "noche", "stars", "estrellas", "meteor", "meteoro", "Geminids", "Gemínidas", "sky", "cielo", "astrophotography", "astrofotografía", "Orotina"],
+    credit: {
+      author: "Sebastián Mesén Arias",
+      license: "CC BY-NC 4.0",
+      url: "https://en.wikipedia.org/wiki/Geminids"
     }
   }
 ];
