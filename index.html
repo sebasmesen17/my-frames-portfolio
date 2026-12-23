@@ -19,6 +19,8 @@
   <meta property="og:description" content="A personal field guide to the wildlife of Costa Rica, with the camera settings behind every plate.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/photos/momoto.webp">
+  <!-- Optional live Instagram feed: uncomment and add your JSON feed URL (for example Behold.so). -->
+  <!-- <meta name="instagram-feed" content="https://feeds.behold.so/YOUR_FEED_ID"> -->
   <link rel="icon" href="assets/favicon.ico" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/bricolage-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -46,6 +48,7 @@
       <nav class="masthead__nav" id="site-nav" aria-label="Primary">
         <a href="#collection" data-i18n="navCollection">Collection</a>
         <a href="#about" data-i18n="navAbout">About</a>
+        <button class="link-button" type="button" data-open-instagram data-i18n="navInstagram">Instagram</button>
         <button class="link-button" type="button" data-open-credits data-i18n="navCredits">Photo credits</button>
         <button class="link-button" type="button" data-open-equipment data-i18n="navEquipment">My equipment</button>
         <div class="nav-tools">
@@ -168,6 +171,7 @@
   <footer class="footer">
     <div class="wrap footer__inner">
       <p data-i18n="footerRights">© 2026 Sebastián Mesén · Demo photograph.</p>
+      <button class="link-button" type="button" data-open-instagram data-i18n="navInstagram">Instagram</button>
       <button class="link-button" type="button" data-open-credits data-i18n="navCredits">Photo credits</button>
       <button class="link-button" type="button" data-open-equipment data-i18n="navEquipment">My equipment</button>
       <p class="footer__built" data-i18n="footerBuilt">Static site · GitHub Pages</p>
@@ -338,6 +342,52 @@
           </span>
         </li>
       </ul>
+    </div>
+  </dialog>
+
+  <dialog class="instagram" id="instagram" aria-labelledby="instagram-title">
+    <div class="instagram__shell">
+      <header class="instagram__bar">
+        <div class="instagram__heading">
+          <p class="instagram__eyebrow" data-i18n="instagramEyebrow">From the field</p>
+          <h2 id="instagram-title" data-i18n="instagramTitle">Instagram</h2>
+        </div>
+        <div class="instagram__actions">
+          <button class="instagram__refresh" type="button" id="instagramRefresh">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"></path>
+            </svg>
+            <span data-i18n="instagramRefresh">Refresh</span>
+          </button>
+          <button class="close-button" type="button" id="instagramClose">
+            <span data-i18n="instagramClose">Close Instagram</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="m5 5 14 14M19 5 5 19"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="instagram__intro-row">
+        <p class="instagram__intro" data-i18n="instagramIntro">The latest frames from my Instagram, gathered here in one place. New posts appear as the feed updates.</p>
+        <p class="instagram__status" id="instagramStatus" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="instagram__feed" id="instagramFeed" aria-busy="true"></div>
+
+      <p class="instagram__note" id="instagramNote" hidden></p>
+
+      <footer class="instagram__foot">
+        <span class="instagram__handle">@my_frames_of_earth</span>
+        <a class="instagram__follow" href="https://www.instagram.com/my_frames_of_earth/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span data-i18n="instagramFollow">Follow on Instagram</span>
+        </a>
+      </footer>
     </div>
   </dialog>
 </body>

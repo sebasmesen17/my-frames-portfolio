@@ -32,6 +32,24 @@
   const SORT_VALUES = SORT_OPTIONS.map((option) => option.value);
   const DEFAULTS = { q: "", category: "all", family: "all", place: "all", sort: "curated" };
 
+  /*
+   * Instagram feed.
+   * A static site cannot call Instagram's API directly (CORS + access tokens),
+   * so the live feed is loaded from a JSON endpoint such as Behold.so, a
+   * serverless proxy, or your own small backend. Set the endpoint either with
+   * <meta name="instagram-feed" content="https://…"> in the document head or
+   * with window.INSTAGRAM_FEED_URL before app.js loads.
+   * With no endpoint configured, the dialog shows a local demo preview.
+   */
+  const INSTAGRAM = {
+    handle: "my_frames_of_earth",
+    profileUrl: "https://www.instagram.com/my_frames_of_earth/",
+    feedUrl:
+      window.INSTAGRAM_FEED_URL ||
+      document.querySelector('meta[name="instagram-feed"]')?.content ||
+      ""
+  };
+
   const state = { lang: "en", ...DEFAULTS };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -70,6 +88,12 @@
     credits: $("#credits"),
     creditsList: $("#creditsList"),
     equipment: $("#equipment"),
+    instagram: $("#instagram"),
+    instagramFeed: $("#instagramFeed"),
+    instagramStatus: $("#instagramStatus"),
+    instagramNote: $("#instagramNote"),
+    instagramRefresh: $("#instagramRefresh"),
+    instagramClose: $("#instagramClose"),
     langButtons: $$("[data-lang]"),
     themeButtons: $$("[data-theme-toggle]"),
     themeColor: $("#themeColor"),
@@ -84,9 +108,14 @@
   let activeIndex = -1;
   let viewerImageIndex = 0;
 
+  let instagramSource = "preview";
+  let instagramLivePosts = [];
+  let instagramLoaded = false;
+  let instagramRequestId = 0;
+
   const carouselTimers = new Map();
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const wideGrid = window.matchMedia("(min-width: 761px)");
+  let lastGridColumns = 0;
 
   /* ---------------- language ---------------- */
 
@@ -201,6 +230,7 @@
     if (els.viewer.open && activeIndex >= 0) {
       renderViewer(visiblePhotos[activeIndex]);
     }
+    if (els.instagram.open) renderInstagram();
     syncUrl();
   }
 
@@ -521,6 +551,16 @@
     });
   }
 
+  /* Choose the masonry column count from the grid's actual rendered width,
+     so cards stay a comfortable size on phones, tablets, laptops and desktops. */
+  function gridColumnCount() {
+    const width = els.grid?.clientWidth || window.innerWidth;
+    if (width >= 1180) return 4;
+    if (width >= 840) return 3;
+    if (width >= 560) return 2;
+    return 1;
+  }
+
   function render() {
     visiblePhotos = filteredPhotos();
     const count = visiblePhotos.length;
@@ -543,13 +583,22 @@
     els.featured.hidden = !featured;
     els.featured.innerHTML = featured ? plateMarkup(featured, 0, true) : "";
 
-    const columnCount = wideGrid.matches ? 2 : 1;
-    const columns = Array.from({ length: columnCount }, () => []);
+    const columnCount = gridColumnCount();
+    lastGridColumns = columnCount;
+    const columns = Array.from({ length: columnCount }, () => ({ plates: [], weight: 0 }));
     gridPhotos.forEach((photo, index) => {
-      columns[index % columnCount].push(plateMarkup(photo, index + (featured ? 1 : 0)));
+      /* Balance columns by estimated card height (image ratio + metadata body). */
+      const cover = photo.images[0];
+      const weight = cover.height / cover.width + 0.6;
+      let target = 0;
+      for (let i = 1; i < columns.length; i += 1) {
+        if (columns[i].weight < columns[target].weight) target = i;
+      }
+      columns[target].plates.push(plateMarkup(photo, index + (featured ? 1 : 0)));
+      columns[target].weight += weight;
     });
     els.grid.innerHTML = columns
-      .map((plates) => `<div class="grid__column">${plates.join("")}</div>`)
+      .map(({ plates }) => `<div class="grid__column">${plates.join("")}</div>`)
       .join("");
 
     els.empty.hidden = count !== 0;
@@ -782,6 +831,227 @@
     }
   }
 
+  /* ---------------- instagram ---------------- */
+
+  function demoInstagramPosts() {
+    return PHOTOS
+      .filter((photo) => photo.images?.length)
+      .slice(0, 9)
+      .map((photo) => ({
+        id: `demo-${photo.id}`,
+        image: photo.images[0],
+        link: INSTAGRAM.profileUrl,
+        caption: photo.note?.[state.lang] || photo.name?.[state.lang] || "",
+        alt: photo.images[0].alt?.[state.lang] || photo.name?.[state.lang] || "",
+        date: /^\d{4}-\d{2}-\d{2}$/.test(String(photo.date)) ? `${photo.date}T12:00:00` : "",
+        mediaType: "IMAGE",
+        demo: true
+      }));
+  }
+
+  function normalizeInstagramPost(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const image =
+      raw.media_url ||
+      raw.mediaUrl ||
+      raw.thumbnail_url ||
+      raw.thumbnailUrl ||
+      raw.display_url ||
+      raw.displayUrl ||
+      raw.image ||
+      raw.src ||
+      raw.sizes?.medium?.mediaUrl ||
+      raw.sizes?.small?.mediaUrl;
+    if (!image) return null;
+
+    const caption = raw.caption || raw.text || raw.title || "";
+    const altText = raw.alt_text || raw.altText || "";
+    const type = String(raw.media_type || raw.mediaType || raw.type || "IMAGE").toUpperCase();
+    return {
+      id: String(raw.id || raw.shortcode || image),
+      image: {
+        src: image,
+        alt: { en: altText || caption, es: altText || caption }
+      },
+      link: raw.permalink || raw.link || raw.url || INSTAGRAM.profileUrl,
+      caption: typeof caption === "string" ? caption : "",
+      alt: typeof altText === "string" && altText ? altText : (typeof caption === "string" ? caption : ""),
+      date: raw.timestamp || raw.created_time || raw.date || "",
+      mediaType: type,
+      likes: Number(raw.like_count ?? raw.likeCount ?? raw.likes ?? 0) || 0,
+      comments: Number(raw.comments_count ?? raw.commentsCount ?? raw.comments ?? 0) || 0,
+      demo: false
+    };
+  }
+
+  function formatInstagramDate(value, demo) {
+    if (!value) return "";
+    if (demo) {
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "";
+      try {
+        return new Intl.DateTimeFormat(state.lang, {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }).format(date);
+      } catch (_) {
+        return "";
+      }
+    }
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    try {
+      return new Intl.DateTimeFormat(state.lang, {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      }).format(date);
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function instagramTypeLabel(type) {
+    if (type === "VIDEO" || type === "REEL") return t("instagramReel");
+    if (type === "CAROUSEL_ALBUM" || type === "CAROUSEL") return t("instagramCarousel");
+    return t("instagramPhoto");
+  }
+
+  function instagramCard(post) {
+    const type = instagramTypeLabel(post.mediaType);
+    const dateLabel = formatInstagramDate(post.date, post.demo);
+    const caption = (post.caption || "").trim();
+    const likes = post.likes ? `<span class="ig-card__stat" title="${esc(t("instagramLikes"))}">♥ ${esc(new Intl.NumberFormat(state.lang).format(post.likes))}</span>` : "";
+    const comments = post.comments ? `<span class="ig-card__stat" title="${esc(t("instagramComments"))}">◌ ${esc(new Intl.NumberFormat(state.lang).format(post.comments))}</span>` : "";
+    const alt = (post.alt || post.caption || "").slice(0, 160);
+    return `
+      <article class="ig-card">
+        <a class="ig-card__link" href="${esc(post.link)}" target="_blank" rel="noopener noreferrer"
+           aria-label="${esc(t("instagramPost"))}">
+          <span class="ig-card__media">
+            <img src="${esc(post.image.src)}" alt="${esc(alt)}" loading="lazy" decoding="async">
+            <span class="ig-card__type">${esc(type)}</span>
+            <span class="ig-card__badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </span>
+          </span>
+          <span class="ig-card__body">
+            <span class="ig-card__meta">
+              ${dateLabel ? `<time datetime="${esc(post.date)}">${esc(dateLabel)}</time>` : "<span></span>"}
+              <span class="ig-card__stats">${likes}${comments}</span>
+            </span>
+            ${caption ? `<span class="ig-card__caption">${esc(caption)}</span>` : ""}
+          </span>
+        </a>
+      </article>`;
+  }
+
+  function instagramSkeletons(count = 6) {
+    return Array.from({ length: count }, () => `
+      <article class="ig-card ig-card--skeleton" aria-hidden="true">
+        <span class="ig-card__media"></span>
+        <span class="ig-card__body">
+          <span class="ig-card__line"></span>
+          <span class="ig-card__line ig-card__line--short"></span>
+        </span>
+      </article>`).join("");
+  }
+
+  function setInstagramStatus(stateName) {
+    if (!els.instagramStatus) return;
+    const key = {
+      live: "instagramStatusLive",
+      preview: "instagramStatusPreview",
+      error: "instagramStatusError",
+      loading: "instagramStatusLoading"
+    }[stateName];
+    els.instagramStatus.hidden = !key;
+    els.instagramStatus.textContent = key ? t(key) : "";
+    els.instagramStatus.dataset.state = stateName;
+  }
+
+  function renderInstagram() {
+    if (!els.instagramFeed) return;
+    const source = instagramSource;
+    const posts = source === "live" ? instagramLivePosts : demoInstagramPosts();
+
+    els.instagramFeed.innerHTML = posts.length
+      ? posts.map(instagramCard).join("")
+      : `<p class="instagram__empty">${esc(t("instagramEmpty"))}</p>`;
+    els.instagramFeed.setAttribute("aria-busy", "false");
+    setInstagramStatus(source === "live" ? "live" : source === "error" ? "error" : "preview");
+
+    const noteKey =
+      source === "live" ? "" :
+      source === "error" ? "instagramErrorNote" : "instagramDemoNote";
+    els.instagramNote.hidden = !noteKey;
+    els.instagramNote.textContent = noteKey ? t(noteKey) : "";
+  }
+
+  async function loadInstagramFeed(force = false) {
+    if (!els.instagramFeed) return;
+    if (!force && instagramLoaded) {
+      renderInstagram();
+      return;
+    }
+
+    const requestId = ++instagramRequestId;
+
+    if (!INSTAGRAM.feedUrl) {
+      instagramSource = "preview";
+      instagramLoaded = true;
+      renderInstagram();
+      return;
+    }
+
+    els.instagramFeed.innerHTML = instagramSkeletons();
+    els.instagramFeed.setAttribute("aria-busy", "true");
+    setInstagramStatus("loading");
+    els.instagramNote.hidden = true;
+
+    try {
+      const response = await fetch(INSTAGRAM.feedUrl, {
+        cache: "no-store",
+        headers: { Accept: "application/json" }
+      });
+      if (!response.ok) throw new Error(`Instagram feed responded ${response.status}`);
+      const payload = await response.json();
+      if (requestId !== instagramRequestId) return;
+
+      const list = Array.isArray(payload)
+        ? payload
+        : payload.posts || payload.data || payload.items || payload.media || [];
+      const posts = list.map(normalizeInstagramPost).filter(Boolean);
+
+      if (!posts.length) throw new Error("Instagram feed was empty");
+
+      instagramLivePosts = posts;
+      instagramSource = "live";
+      instagramLoaded = true;
+      renderInstagram();
+    } catch (_) {
+      if (requestId !== instagramRequestId) return;
+      instagramSource = "error";
+      instagramLoaded = true;
+      renderInstagram();
+    }
+  }
+
+  function openInstagram() {
+    if (!els.instagram) return;
+    if (!els.instagram.open) {
+      els.instagram.showModal();
+      document.documentElement.classList.add("is-locked");
+    }
+    if (instagramLoaded) renderInstagram();
+    else loadInstagramFeed();
+  }
+
   /* ---------------- mobile menu ---------------- */
 
   let navOpen = false;
@@ -946,7 +1216,16 @@
       if (event.matches && navOpen) setNavOpen(false);
     });
 
-    wideGrid.addEventListener("change", () => render());
+    if ("ResizeObserver" in window && els.grid) {
+      const gridObserver = new ResizeObserver(() => {
+        if (gridColumnCount() !== lastGridColumns) render();
+      });
+      gridObserver.observe(els.grid);
+    } else {
+      window.addEventListener("resize", () => {
+        if (gridColumnCount() !== lastGridColumns) render();
+      });
+    }
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && navOpen) setNavOpen(false);
@@ -983,6 +1262,20 @@
       event.preventDefault();
       els.equipment.close();
     });
+
+    $$("[data-open-instagram]").forEach((trigger) => {
+      trigger.addEventListener("click", openInstagram);
+    });
+
+    els.instagramClose?.addEventListener("click", () => els.instagram.close());
+    els.instagramRefresh?.addEventListener("click", () => loadInstagramFeed(true));
+    els.instagram?.addEventListener("close", () => {
+      document.documentElement.classList.remove("is-locked");
+    });
+    els.instagram?.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      els.instagram.close();
+    });
   }
 
   /* ---------------- boot ---------------- */
@@ -996,7 +1289,8 @@
 
   if (window.location.hash) {
     const id = decodeURIComponent(window.location.hash.slice(1));
-    if (PHOTOS.some((photo) => photo.id === id)) {
+    if (id === "instagram") openInstagram();
+    else if (PHOTOS.some((photo) => photo.id === id)) {
       openViewer(id);
     }
   }
