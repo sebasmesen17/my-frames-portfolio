@@ -94,8 +94,8 @@ window.I18N = {
     equipmentTitle: "My equipment",
     equipmentEyebrow: "Field kit",
     equipmentIntro:
-      "The kit I carry into the field: one body, three lenses and a monopod, kept light enough to move with the subject and simple enough to stay out of the way.",
-    equipmentCount: "5 pieces",
+      "The kit I carry into the field: one body, three lenses, a monopod and a tripod, kept light enough to move with the subject and simple enough to stay out of the way.",
+    equipmentCount: "6 pieces",
     equipmentClose: "Close equipment",
     equipmentCamera: "Camera body",
     equipmentCameraNote: "Primary body",
@@ -107,6 +107,8 @@ window.I18N = {
     equipmentWideZoomNote: "Wide views",
     equipmentSupport: "Support",
     equipmentSupportNote: "Monopod & head",
+    equipmentTripod: "Tripod",
+    equipmentTripodNote: "Three-legged support",
     aboutTitle: "About me",
     aboutBody:
       "I am Sebastián Mesén Arias, a Computer Engineer by trade (UCR - 2020) and a passionate photographer. Leveraging my background in Ecological Tourism (2015), I specialize in wildlife, landscape, and architectural photography from around the world. My Fujifilm X-T30 III is the perfect companion to complement and bring all these passions together.",
@@ -230,8 +232,8 @@ window.I18N = {
     equipmentTitle: "Mi equipo",
     equipmentEyebrow: "Equipo de campo",
     equipmentIntro:
-      "El equipo que llevo al campo: un cuerpo, tres lentes y un monopié, lo bastante ligero para seguir al sujeto y lo bastante simple para no estorbar.",
-    equipmentCount: "5 piezas",
+      "El equipo que llevo al campo: un cuerpo, tres lentes, un monopié y un trípode, lo bastante ligero para seguir al sujeto y lo bastante simple para no estorbar.",
+    equipmentCount: "6 piezas",
     equipmentClose: "Cerrar equipo",
     equipmentCamera: "Cuerpo de cámara",
     equipmentCameraNote: "Cuerpo principal",
@@ -243,6 +245,8 @@ window.I18N = {
     equipmentWideZoomNote: "Vistas amplias",
     equipmentSupport: "Soporte",
     equipmentSupportNote: "Monopié y cabezal",
+    equipmentTripod: "Trípode",
+    equipmentTripodNote: "Soporte de tres patas",
     aboutTitle: "Sobre mí",
     aboutBody:
       "Soy Sebastián Mesén Arias, Ingeniero Informático por la Universidad de Costa Rica (2020) y fotógrafo apasionado. Gracias a mi formación previa en Turismo Ecológico (2015), disfruto capturando la vida silvestre, así como la arquitectura y los paisajes de distintos rincones del mundo. Mi cámara Fuji X-T30 III es la compañera perfecta para conectar y plasmar todas estas pasiones.",

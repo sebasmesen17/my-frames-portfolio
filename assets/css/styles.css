@@ -1712,6 +1712,10 @@ dialog {
   background: linear-gradient(135deg, var(--card), var(--card-alt));
 }
 
+.equipment__item--wide {
+  grid-column: 1 / -1;
+}
+
 .equipment__item--lead::before {
   content: "";
   position: absolute;
